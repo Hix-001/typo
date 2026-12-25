@@ -38,3 +38,7 @@ env/
 .DS_Store
 Thumbs.db
 scratch/
+
+# Rust build artifacts (cargo incremental cache, object files, binaries)
+target/
+**/target/
