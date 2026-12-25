@@ -26,7 +26,7 @@ Activated globally via **`Alt + Z + T`** with instant **`Esc`** emergency abort.
   - Auto-detects 4-space, 2-space, or tab indentation.
   - Syncs with editor auto-indent using `VK_TAB` and `VK_BACK` instead of spamming spaces.
   - Neutralizes editor auto-closing brackets and syncs electric closing-bracket dedents.
-  - **One-shot post-typing orphan bracket verifier** (`typo-rs/src/main.rs`): inspects up to the last 3 non-empty lines after typing finishes, removes stray unmatched closing brackets (`}`, `)`, `]`), restores the original clipboard, and holds 0 bytes of persistent RAM.
+  - **One-shot post-typing orphan bracket verifier** (`src/main.rs`): inspects up to the last 3 non-empty lines after typing finishes, removes stray unmatched closing brackets (`}`, `)`, `]`), restores the original clipboard, and holds 0 bytes of persistent RAM.
 - **Two Decks (`Studio` & `Speed`)**:
   - **Studio**: Typo rate slider (0.0%–5.0%), safety focus countdown (1.0s–8.0s), dark live code buffer with real-time `WM_CLIPBOARDUPDATE` sync, and 2×2 stealth matrix (Cursor Wandering, Complexity Cadence Throttler, Incremental Code Construction, Selection & Refactoring Simulation).
   - **Speed**:
@@ -41,9 +41,10 @@ Activated globally via **`Alt + Z + T`** with instant **`Esc`** emergency abort.
 ## Project Layout
 
 ```text
-typo-rs/
+.
 ├── Cargo.toml         # Zero-dependency release profile (opt-level="z", LTO, strip, abort)
 ├── Cargo.lock
+├── run.bat            # Quick launcher (builds release exe if missing)
 └── src/
     ├── main.rs        # GUI entrypoint + one-shot orphan bracket verifier
     ├── win32.rs       # Direct Win32 FFI (SendInput, WH_KEYBOARD_LL, RAII clipboard, DWM)
@@ -62,18 +63,21 @@ typo-rs/
 - Windows 10 or Windows 11 (64-bit)
 - Rust toolchain (`x86_64-pc-windows-gnu` or `x86_64-pc-windows-msvc`)
 
+### Launch
+Double-click `run.bat` (builds `target\release\TYPO.exe` automatically if missing, then launches it).
+
 ### Run Unit Tests
 ```powershell
-cargo test --manifest-path typo-rs\Cargo.toml
+cargo test
 ```
 
 ### Build Release Executable
 ```powershell
-cargo build --release --manifest-path typo-rs\Cargo.toml
+cargo build --release
 ```
 
 The standalone binary is output to:
-`typo-rs\target\release\TYPO.exe`
+`target\release\TYPO.exe`
 
 ---
 
