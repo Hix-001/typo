@@ -18,7 +18,6 @@ Master engineering roadmap for **TYPO** — now a zero-dependency native **Rust*
 | **NEW-18** | Selection & Refactoring Simulation (`Shift + Left`) | Live Editing | **Implemented** |
 | **SPD-01** | Inhuman Mode (360 WPM / 12ms Micro-Dwell) | Velocity | **Implemented** |
 | **SPD-02** | AI Mode (1000 WPM / 12ms Flat / 0% Errors / 3ms Dwell) | Velocity | **Implemented** |
-| **BRK-01** | One-Shot Post-Typing Orphan Bracket Verifier (0B Persistent RAM) | Code Integrity | **Implemented** |
 | **UI-07** | Native Win32 Nothing OS UI + SDF-Antialiased DIB Renderer | Design System | **Implemented** |
 | **MEM-01** | Zero-Bloat Asset Purge (41 MB SF Fonts & PySide6 Removed) | Memory / Footprint | **Implemented** |
 | **MEM-02** | Zero-Lock Clipboard Sync (`WM_CLIPBOARDUPDATE` + Seq Check) | Memory / Footprint | **Implemented** |
@@ -50,10 +49,9 @@ Master engineering roadmap for **TYPO** — now a zero-dependency native **Rust*
   - Release profile (`opt-level = "z"`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, `strip = true`) produces a **~363 KB** single portable executable with **~4–9 MB** private RAM.
   - **22 / 22 unit tests** passing via `cargo test` with zero warnings.
 
-### Speed & Code Integrity (`SPD-01`, `SPD-02`, `BRK-01`)
+### Speed Modes (`SPD-01`, `SPD-02`)
 * **Inhuman Mode (360 WPM):** Overclocked velocity with adaptive 12ms micro-dwell scaling (`src/engine.rs`, `src/ui.rs`).
 * **AI Mode (1000 WPM):** Dedicated `AI` toggle in the Speed deck — locks cadence to an exact 12ms flat interval with 3ms dwell, 0% mistake injection, zero jitter, and bypassed cognitive/refactoring pauses.
-* **Post-Typing Orphan Bracket Verifier (`src/main.rs`):** One-shot verification runs immediately after typing completes (skipped on `Esc` abort or bracket-free text). Snapshots editor text non-destructively (saving and restoring user clipboard), inspects up to the last 3 non-empty lines for unmatched stray closing brackets (`}`, `)`, `]`) pushed down by IDE auto-close, removes only confirmed excess bracket(s) via exact `Shift + Left` + `Backspace` steps, and drops all temporary buffers so persistent RAM overhead is 0 bytes.
 
 ### Anti-Detection & Realism (`IMP-01`, `IMP-02`, `NEW-05`, `NEW-15`, `NEW-17`, `NEW-18`)
 * **Biometric Keystroke Dynamics:** Explicit `SendInput` KeyDown/KeyUp events with Gaussian dwell times (`55ms` mean, clamped `25–140ms`), adjusted for shifted symbols, whitespace, and frequent home-row letters.
