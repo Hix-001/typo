@@ -741,6 +741,7 @@ fn run_typing_worker<F>(
 
     let cfg_snapshot = config.lock().unwrap_or_else(|e| e.into_inner()).clone();
     let actions = compile_typing_actions(&cfg_snapshot, &raw_text, &mut rng);
+    drop(raw_text); // Release raw buffer immediately
 
     // Phase 1: Safety Countdown
     let delay = cfg_snapshot.safety_delay.max(0.0);
@@ -977,12 +978,6 @@ fn run_typing_worker<F>(
             }
         }
     }
-
-    // One-shot post-typing verification & orphan bracket cleanup (runs once, zero persistent RAM)
-    if !stop_flag.load(Ordering::Relaxed) && !win32::is_escape_pressed() {
-        let _ = crate::verify_and_clean_trailing_brackets(&raw_text);
-    }
-    drop(raw_text);
 
     set_state(&state, &cb, EngineState::Completed, "Done".to_string());
 }
