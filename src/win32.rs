@@ -77,7 +77,6 @@ pub const VK_RIGHT: WORD = 0x27;
 pub const VK_DOWN: WORD = 0x28;
 pub const VK_DELETE: WORD = 0x2E;
 pub const VK_A: WORD = 0x41;
-pub const VK_C: WORD = 0x43;
 pub const VK_T: WORD = 0x54;
 pub const VK_Z: WORD = 0x5A;
 pub const VK_LMENU: WORD = 0xA4;
@@ -768,32 +767,6 @@ pub fn send_virtual_key_with_dwell(vk: WORD, dwell_s: f64) -> bool {
     }
     let ok_up = send_virtual_key_up(vk);
     ok_down && ok_up
-}
-
-/// Sends a Ctrl+<key> shortcut chord (e.g., Ctrl+A, Ctrl+C, Ctrl+End).
-pub fn send_ctrl_key(vk: WORD) -> bool {
-    let ok1 = send_virtual_key_down(VK_CONTROL);
-    thread::sleep(Duration::from_millis(8));
-    let ok2 = send_virtual_key_with_dwell(vk, 0.012);
-    thread::sleep(Duration::from_millis(8));
-    let ok3 = send_virtual_key_up(VK_CONTROL);
-    ok1 && ok2 && ok3
-}
-
-/// Selects backwards `count` characters/newlines using Shift+Left and deletes them.
-pub fn delete_trailing_chars(count: usize) -> bool {
-    if count == 0 {
-        return true;
-    }
-    send_virtual_key_down(VK_SHIFT);
-    thread::sleep(Duration::from_millis(12));
-    for _ in 0..count {
-        send_virtual_key_with_dwell(VK_LEFT, 0.006);
-        thread::sleep(Duration::from_millis(4));
-    }
-    send_virtual_key_up(VK_SHIFT);
-    thread::sleep(Duration::from_millis(12));
-    send_virtual_key_with_dwell(VK_BACK, 0.018)
 }
 
 pub fn type_character_native(ch: char) -> bool {
